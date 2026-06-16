@@ -1,0 +1,15 @@
+# Секреты и данные
+.env
+db.env
+*.jsonl
+state.json
+run.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Docker
+amo_talks_pgdata/

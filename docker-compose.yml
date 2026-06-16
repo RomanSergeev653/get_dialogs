@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: amo_talks_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-amo_talks}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-amo_talks}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - amo_talks_pgdata:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USER:-amo_talks} -d ${DB_NAME:-amo_talks}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  amo_talks_pgdata:
